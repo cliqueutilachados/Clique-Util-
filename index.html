@@ -3,15 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Achadinhos & Ofertas</title>
+  <title>Clique Útil</title>
+  <link rel="icon" type="image/jpeg" href="Logo do Clique Útil em JPG.jpg" />
   <style>
     :root {
       --bg: #f5f7fa;
       --card: #ffffff;
       --text: #1f2937;
       --muted: #6b7280;
-      --primary: #ea580c;
-      --primary-hover: #c2410c;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
       --border: #e5e7eb;
     }
 
@@ -27,16 +28,22 @@
     header {
       background: var(--card);
       border-bottom: 1px solid var(--border);
-      padding: 20px 16px;
+      padding: 18px 16px;
       text-align: center;
       position: sticky;
       top: 0;
       z-index: 10;
     }
 
-    header h1 {
-      font-size: 1.4rem;
-      margin-bottom: 4px;
+    .site-logo {
+      max-height: 70px;
+      max-width: 240px;
+      width: auto;
+      height: auto;
+      display: block;
+      margin: 0 auto 8px;
+      object-fit: contain;
+      border-radius: 8px;
     }
 
     header p {
@@ -214,7 +221,7 @@
 <body>
 
   <header>
-    <h1>Achadinhos &amp; Ofertas</h1>
+    <img src="Logo do Clique Útil em JPG.jpg" alt="Clique Útil" class="site-logo" />
     <p>Produtos selecionados com link direto para a loja</p>
     <div class="controls">
       <input type="search" id="searchInput" placeholder="Buscar produto..." />
