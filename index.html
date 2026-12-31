@@ -1,325 +1,416 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Clique Útil</title>
-  <link rel="icon" type="image/jpeg" href="Logo do Clique Útil em JPG.jpg" />
-  <style>
-    :root {
-      --bg: #f5f7fa;
-      --card: #ffffff;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --border: #e5e7eb;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding-bottom: 48px;
-    }
-
-    header {
-      background: var(--card);
-      border-bottom: 1px solid var(--border);
-      padding: 18px 16px;
-      text-align: center;
-      position: sticky;
-      top: 0;
-      z-index: 10;
-    }
-
-    .site-logo {
-      max-height: 70px;
-      max-width: 240px;
-      width: auto;
-      height: auto;
-      display: block;
-      margin: 0 auto 8px;
-      object-fit: contain;
-      border-radius: 8px;
-    }
-
-    header p {
-      font-size: 0.9rem;
-      color: var(--muted);
-      margin-bottom: 14px;
-    }
-
-    .controls {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    #searchInput {
-      width: 100%;
-      padding: 11px 14px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 0.95rem;
-      outline: none;
-    }
-
-    #searchInput:focus {
-      border-color: var(--primary);
-    }
-
-    .categories {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      scrollbar-width: none;
-    }
-
-    .categories::-webkit-scrollbar { display: none; }
-
-    .cat-btn {
-      background: #f3f4f6;
-      color: var(--text);
-      border: none;
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-
-    .cat-btn.active {
-      background: var(--primary);
-      color: #fff;
-      font-weight: 600;
-    }
-
-    main {
-      max-width: 960px;
-      margin: 20px auto 0;
-      padding: 0 16px;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-      gap: 14px;
-    }
-
-    @media (min-width: 640px) {
-      .grid {
-        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-        gap: 18px;
-      }
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .card-img-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      background: #eef2f6;
-      overflow: hidden;
-    }
-
-    .card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .badge {
-      position: absolute;
-      top: 8px;
-      left: 8px;
-      background: var(--primary);
-      color: #fff;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 4px 8px;
-      border-radius: 6px;
-    }
-
-    .card-body {
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      gap: 6px;
-    }
-
-    .card-cat {
-      font-size: 0.72rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-
-    .card-title {
-      font-size: 0.92rem;
-      line-height: 1.3;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      flex: 1;
-    }
-
-    .card-price {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: #111827;
-    }
-
-    .buy-btn {
-      margin-top: 6px;
-      display: block;
-      text-align: center;
-      background: var(--primary);
-      color: #fff;
-      text-decoration: none;
-      font-size: 0.88rem;
-      font-weight: 600;
-      padding: 9px 10px;
-      border-radius: 8px;
-      transition: background 0.15s;
-    }
-
-    .buy-btn:hover { background: var(--primary-hover); }
-
-    .empty {
-      grid-column: 1 / -1;
-      text-align: center;
-      color: var(--muted);
-      padding: 40px 16px;
-    }
-
-    footer {
-      text-align: center;
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 32px;
-      padding: 0 16px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clique Útil — Achados</title>
+<link rel="icon" type="image/jpeg" href="Logo do Clique Útil em JPG.jpg">
+<style>
+:root{--bg:#f5f7fa;--card:#fff;--text:#1f2937;--muted:#6b7280;--primary:#081f3a;--accent:#ffc400;--border:#e5e7eb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);padding-bottom:48px}
+header{background:var(--primary);padding:20px 16px 16px;text-align:center;position:sticky;top:0;z-index:10}
+.site-logo{max-height:72px;max-width:240px;display:block;margin:0 auto 8px;border-radius:10px}
+header p{color:#dbe7f5;font-size:.92rem;margin-bottom:14px}
+.controls{max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+#searchInput{width:100%;padding:11px 14px;border:1px solid var(--border);border-radius:10px;font-size:.95rem;outline:none}
+.categories{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.categories::-webkit-scrollbar{display:none}
+.cat-btn{background:#12325c;color:#fff;border:none;padding:7px 14px;border-radius:999px;font-size:.85rem;white-space:nowrap;cursor:pointer}
+.cat-btn.active{background:var(--accent);color:#081f3a;font-weight:700}
+main{max-width:960px;margin:20px auto 0;padding:0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:14px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card-img-wrap{position:relative;aspect-ratio:9/12;background:#eef2f6;overflow:hidden}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
+.badge{position:absolute;top:8px;left:8px;background:var(--accent);color:#081f3a;font-size:.75rem;font-weight:800;padding:4px 8px;border-radius:6px}
+.card-body{padding:12px;display:flex;flex-direction:column;flex:1;gap:6px}
+.card-cat{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.card-title{font-size:.94rem;line-height:1.3;flex:1}
+.card-price{font-size:1.08rem;font-weight:800}
+.card-date{font-size:.74rem;color:var(--muted)}
+.buy-btn{margin-top:6px;display:block;text-align:center;background:var(--primary);color:#fff;text-decoration:none;font-size:.9rem;font-weight:700;padding:10px;border-radius:9px}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 16px}
+footer{text-align:center;font-size:.79rem;color:var(--muted);margin-top:32px;padding:0 16px;line-height:1.5}
+</style>
 </head>
 <body>
-
-  <header>
-    <img src="Logo do Clique Útil em JPG.jpg" alt="Clique Útil" class="site-logo" />
-    <p>Produtos selecionados com link direto para a loja</p>
-    <div class="controls">
-      <input type="search" id="searchInput" placeholder="Buscar produto..." />
-      <div class="categories" id="categories"></div>
-    </div>
-  </header>
-
-  <main>
-    <div class="grid" id="productGrid"></div>
-  </main>
-
-  <footer>
-    Os links desta página são links de afiliado. Preços e disponibilidade podem mudar na loja de destino.
-  </footer>
-
-  <script>
-    // =========================================================
-    // ADICIONE SEUS PRODUTOS AQUI (do mais novo para o mais antigo)
-    // Basta copiar um bloco { ... }, e colar logo abaixo do colchete [
-    // =========================================================
-    const PRODUTOS = [
-      {     
-        nome: "Nome do produto",
-        categoria: "Categoria",
-        preco: "R$ 99,90",
-        selo: "Oferta",
-        foto: "COLE_O_LINK_DA_IMAGEM_AQUI",
-        link: "COLE_SEU_LINK_DE_AFILIADO_AQUI"
-      },
-      
-        nome: "Nome do produto",
-        categoria: "Categoria",
-        preco: "R$ 99,90",
-        selo: "Oferta",
-        foto: "COLE_O_LINK_DA_IMAGEM_AQUI",
-        link: "COLE_SEU_LINK_DE_AFILIADO_AQUI"
-      },
-
-      }
-    ];
-    // =========================================================
-
-    let categoriaAtiva = "Todos";
-    const grid = document.getElementById("productGrid");
-    const catContainer = document.getElementById("categories");
-    const searchInput = document.getElementById("searchInput");
-
-    function montarCategorias() {
-      const lista = ["Todos", ...new Set(PRODUTOS.map(p => p.categoria).filter(Boolean))];
-      catContainer.innerHTML = "";
-      lista.forEach(cat => {
-        const btn = document.createElement("button");
-        btn.className = "cat-btn" + (cat === categoriaAtiva ? " active" : "");
-        btn.textContent = cat;
-        btn.onclick = () => {
-          categoriaAtiva = cat;
-          montarCategorias();
-          renderizarProdutos();
-        };
-        catContainer.appendChild(btn);
-      });
-    }
-
-    function renderizarProdutos() {
-      const termo = searchInput.value.trim().toLowerCase();
-      const filtrados = PRODUTOS.filter(p => {
-        const bateCategoria = categoriaAtiva === "Todos" || p.categoria === categoriaAtiva;
-        const bateBusca = p.nome.toLowerCase().includes(termo) || p.categoria.toLowerCase().includes(termo);
-        return bateCategoria && bateBusca;
-      });
-
-      if (filtrados.length === 0) {
-        grid.innerHTML = '<div class="empty">Nenhum produto encontrado.</div>';
-        return;
-      }
-
-      grid.innerHTML = filtrados.map(p => `
-        <article class="card">
-          <div class="card-img-wrap">
-            ${p.selo ? `<span class="badge">${p.selo}</span>` : ""}
-            <img src="${p.foto}" alt="${p.nome}" loading="lazy" />
-          </div>
-          <div class="card-body">
-            <span class="card-cat">${p.categoria}</span>
-            <h2 class="card-title">${p.nome}</h2>
-            ${p.preco ? `<div class="card-price">${p.preco}</div>` : ""}
-            <a class="buy-btn" href="${p.link}" target="_blank" rel="noopener noreferrer nofollow">
-              Ver Oferta
-            </a>
-          </div>
-        </article>
-      `).join("");
-    }
-
-    searchInput.addEventListener("input", renderizarProdutos);
-    montarCategorias();
-    renderizarProdutos();
-  </script>
-
+<header>
+<img src="Logo do Clique Útil em JPG.jpg" alt="Clique Útil" class="site-logo">
+<p>Produtos úteis, ofertas e custo-benefício — sem enrolação.</p>
+<div class="controls">
+<input type="search" id="searchInput" placeholder="Buscar produto...">
+<div class="categories" id="categories"></div>
+</div>
+</header>
+<main><div class="grid" id="productGrid"></div></main>
+<footer>Publicidade. Os links desta página são links de afiliado do Mercado Livre.<br>Preços conferidos no dia da divulgação e podem mudar na loja.</footer>
+<script>
+// Produtos do mais novo para o mais antigo. Para adicionar, copie um bloco e cole logo abaixo do colchete.
+const PRODUTOS = [
+  {
+    "nome": "Kit de elásticos de treino com 5 níveis",
+    "categoria": "Esporte",
+    "preco": "R$ 42,65",
+    "selo": "★ 4,7",
+    "foto": "imagens/elasticos-treino-capa-elasticos.jpg",
+    "link": "https://meli.la/2y34aju",
+    "publicado_em": "2027-01-01"
+  },
+  {
+    "nome": "Mochila térmica 23 L impermeável",
+    "categoria": "Praia e viagem",
+    "preco": "R$ 78,99",
+    "selo": "★ 4,9",
+    "foto": "imagens/mochila-termica-capa-mochila.jpg",
+    "link": "https://meli.la/1V3TuED",
+    "publicado_em": "2027-01-01"
+  },
+  {
+    "nome": "Tripé para celular 3 em 1 com LED e Bluetooth",
+    "categoria": "Tecnologia",
+    "preco": "R$ 32,80",
+    "selo": "★ 4,7",
+    "foto": "imagens/tripe-celular-capa-tripe.jpg",
+    "link": "https://meli.la/34ikNgP",
+    "publicado_em": "2026-12-31"
+  },
+  {
+    "nome": "Mini liquidificador portátil 580 ml",
+    "categoria": "Cozinha",
+    "preco": "R$ 119,90",
+    "selo": "★ 4,8",
+    "foto": "imagens/mini-liquidificador-capa-liquidificador.jpg",
+    "link": "https://meli.la/2fV9VrQ",
+    "publicado_em": "2026-12-31"
+  },
+  {
+    "nome": "Caixa de som JBL Go 5 à prova d'água",
+    "categoria": "Tecnologia",
+    "preco": "R$ 305,94",
+    "selo": "★ 4,9",
+    "foto": "imagens/caixa-som-jbl-capa-caixa.jpg",
+    "link": "https://meli.la/2uJwJG7",
+    "publicado_em": "2026-12-30"
+  },
+  {
+    "nome": "Organizador de porta-malas dobrável",
+    "categoria": "Carro",
+    "preco": "R$ 41,90",
+    "selo": "★ 4,7",
+    "foto": "imagens/organizador-porta-malas-capa-organizador.jpg",
+    "link": "https://meli.la/31zatbY",
+    "publicado_em": "2026-12-30"
+  },
+  {
+    "nome": "Carregador sem fio 3 em 1 dobrável",
+    "categoria": "Tecnologia",
+    "preco": "R$ 133,00",
+    "selo": "★ 4,6",
+    "foto": "imagens/carregador-3em1-capa-carregador.jpg",
+    "link": "https://meli.la/2tooqeT",
+    "publicado_em": "2026-12-29"
+  },
+  {
+    "nome": "Chaleira elétrica de vidro 1,8 L",
+    "categoria": "Cozinha",
+    "preco": "R$ 66,09",
+    "selo": "★ 4,7",
+    "foto": "imagens/chaleira-eletrica-capa-chaleira.jpg",
+    "link": "https://meli.la/2zCEJt3",
+    "publicado_em": "2026-12-29"
+  },
+  {
+    "nome": "Mouse vertical ergonômico sem fio",
+    "categoria": "Tecnologia",
+    "preco": "R$ 43,60",
+    "selo": "★ 4,7",
+    "foto": "imagens/mouse-vertical-capa-mouse.jpg",
+    "link": "https://meli.la/2LbAWVk",
+    "publicado_em": "2026-12-28"
+  },
+  {
+    "nome": "Mop spray com reservatório 800 ml",
+    "categoria": "Casa e limpeza",
+    "preco": "R$ 134,99",
+    "selo": "★ 4,9",
+    "foto": "imagens/mop-spray-capa-mop.jpg",
+    "link": "https://meli.la/1Tc3Zyw",
+    "publicado_em": "2026-12-28"
+  },
+  {
+    "nome": "Smartwatch com Alexa e chamadas",
+    "categoria": "Tecnologia",
+    "preco": "R$ 153,39",
+    "selo": "★ 4,8",
+    "foto": "imagens/smartwatch-capa-smartwatch.jpg",
+    "link": "https://meli.la/1JY4NZM",
+    "publicado_em": "2026-12-27"
+  },
+  {
+    "nome": "Mini umidificador portátil USB",
+    "categoria": "Casa",
+    "preco": "R$ 29,47",
+    "selo": "★ 4,6",
+    "foto": "imagens/umidificador-capa-umidificador.jpg",
+    "link": "https://meli.la/2NjznZH",
+    "publicado_em": "2026-12-27"
+  },
+  {
+    "nome": "Seladora a vácuo portátil",
+    "categoria": "Cozinha",
+    "preco": "R$ 42,90",
+    "selo": "★ 4,7",
+    "foto": "imagens/seladora-vacuo-capa-seladora.jpg",
+    "link": "https://meli.la/1P5ZdsV",
+    "publicado_em": "2026-12-26"
+  },
+  {
+    "nome": "Suporte de notebook dobrável de alumínio",
+    "categoria": "Tecnologia",
+    "preco": "R$ 23,90",
+    "selo": "★ 4,8",
+    "foto": "imagens/suporte-notebook-capa-suporte-notebook.jpg",
+    "link": "https://meli.la/1QwJWyu",
+    "publicado_em": "2026-12-26"
+  },
+  {
+    "nome": "Escova rotativa Mondial",
+    "categoria": "Beleza",
+    "preco": "R$ 149,00",
+    "selo": "★ 4,7",
+    "foto": "imagens/escova-secadora-capa-escova-secadora.jpg",
+    "link": "https://meli.la/2uR7Ty7",
+    "publicado_em": "2026-12-25"
+  },
+  {
+    "nome": "Balança Relaxmedic Bluetooth",
+    "categoria": "Saúde",
+    "preco": "R$ 109,16",
+    "selo": "★ 4,9",
+    "foto": "imagens/balanca-bluetooth-capa-balanca.jpg",
+    "link": "https://meli.la/2thouyL",
+    "publicado_em": "2026-12-25"
+  },
+  {
+    "nome": "Massageador mãozinha 3D com aquecimento",
+    "categoria": "Beleza e bem-estar",
+    "preco": "R$ 73,20",
+    "selo": "★ 4,8",
+    "foto": "imagens/massageador-capa-massageador.jpg",
+    "link": "https://meli.la/2HM8us7",
+    "publicado_em": "2026-12-24"
+  },
+  {
+    "nome": "Luminária barra LED com sensor",
+    "categoria": "Casa",
+    "preco": "R$ 26,99",
+    "selo": "★ 4,7",
+    "foto": "imagens/luminaria-sensor-capa-luminaria.jpg",
+    "link": "https://meli.la/1s6gcsG",
+    "publicado_em": "2026-12-24"
+  },
+  {
+    "nome": "Cortador de legumes 16 peças",
+    "categoria": "Cozinha",
+    "preco": "R$ 39,77",
+    "selo": "★ 4,6",
+    "foto": "imagens/cortador-legumes-capa-cortador.jpg",
+    "link": "https://meli.la/2cUpEdd",
+    "publicado_em": "2026-12-23"
+  },
+  {
+    "nome": "Suporte veicular para celular",
+    "categoria": "Carro",
+    "preco": "R$ 26,90",
+    "selo": "★ 4,7",
+    "foto": "imagens/suporte-celular-capa-suporte.jpg",
+    "link": "https://meli.la/1FgccWz",
+    "publicado_em": "2026-12-23"
+  },
+  {
+    "nome": "Tomada inteligente Wi-Fi 16A",
+    "categoria": "Tecnologia",
+    "preco": "R$ 44,90",
+    "selo": "★ 4,9",
+    "foto": "imagens/tomada-inteligente-capa-tomada-v2.jpg",
+    "link": "https://meli.la/1fzNC6a",
+    "publicado_em": "2026-12-22"
+  },
+  {
+    "nome": "Lanterna de cabeça H'Maston HW08",
+    "categoria": "Achadinhos",
+    "preco": "R$ 57,99",
+    "selo": "★ 4,8",
+    "foto": "imagens/lanterna-cabeca-capa-lanterna.jpg",
+    "link": "https://meli.la/1wnMVyF",
+    "publicado_em": "2026-12-22"
+  },
+  {
+    "nome": "Papa-bolinhas elétrico bivolt",
+    "categoria": "Casa",
+    "preco": "R$ 78,99",
+    "selo": "★ 4,7",
+    "foto": "imagens/papa-bolinhas-capa-papa-bolinhas.jpg",
+    "link": "https://meli.la/1ehZqR6",
+    "publicado_em": "2026-12-21"
+  },
+  {
+    "nome": "Escova elétrica de limpeza 9 em 1",
+    "categoria": "Casa e limpeza",
+    "preco": "R$ 76,80",
+    "selo": "★ 4,6",
+    "foto": "imagens/escova-eletrica-capa-escova.jpg",
+    "link": "https://meli.la/26NtF8n",
+    "publicado_em": "2026-12-19"
+  },
+  {
+    "nome": "Ventilador de mão Basike 6000 mAh",
+    "categoria": "Achadinhos",
+    "preco": "R$ 86,33",
+    "selo": "★ 4,7",
+    "foto": "imagens/ventilador-capa-ventilador.jpg",
+    "link": "https://meli.la/1k3YDvG",
+    "publicado_em": "2026-12-19"
+  },
+  {
+    "nome": "Lâmpada inteligente Elgin 10W RGB Wi-Fi",
+    "categoria": "Tecnologia",
+    "preco": "R$ 37,90",
+    "selo": "★ 4,8",
+    "foto": "imagens/lampada-capa-lampada.jpg",
+    "link": "https://meli.la/2cP1ddL",
+    "publicado_em": "2026-12-18"
+  },
+  {
+    "nome": "Aspirador portátil soprador recarregável",
+    "categoria": "Casa e carro",
+    "preco": "R$ 115,51",
+    "selo": "★ 4,8",
+    "foto": "imagens/aspirador-capa-aspirador.jpg",
+    "link": "https://meli.la/2oCpbXk",
+    "publicado_em": "2026-12-18"
+  },
+  {
+    "nome": "Kit 10 potes de vidro herméticos 640 ml",
+    "categoria": "Cozinha",
+    "preco": "R$ 98,99",
+    "selo": "★ 4,9",
+    "foto": "imagens/kit-potes-capa-potes.jpg",
+    "link": "https://meli.la/1cuNB2y",
+    "publicado_em": "2026-12-17"
+  },
+  {
+    "nome": "Fone Soundcore P20i rosa",
+    "categoria": "Tecnologia",
+    "preco": "R$ 149,00",
+    "selo": "★ 4,9",
+    "foto": "imagens/fone-p20i-capa-fone.jpg",
+    "link": "https://meli.la/1ixCK2k",
+    "publicado_em": "2026-12-17"
+  },
+  {
+    "nome": "Carregador de bateria Woosh 12V 6A bivolt",
+    "categoria": "Carro",
+    "preco": "R$ 44,00",
+    "selo": "★ 4,8",
+    "foto": "imagens/carregador-bateria-capa-carregador.jpg",
+    "link": "https://meli.la/28LCNbV",
+    "publicado_em": "2026-12-17"
+  },
+  {
+    "nome": "Kit 10 colmeias organizadoras",
+    "categoria": "Casa e organização",
+    "preco": "R$ 69,90",
+    "selo": "★ 4,9",
+    "foto": "imagens/kit-colmeia-capa-kit-colmeia.jpg",
+    "link": "https://meli.la/2Yx2aCz",
+    "publicado_em": "2026-12-16"
+  },
+  {
+    "nome": "Power bank Basike 10.000 mAh 22,5W",
+    "categoria": "Tecnologia",
+    "preco": "R$ 99,30",
+    "selo": "★ 4,8",
+    "foto": "imagens/power-bank-capa-power-bank-v3.jpg",
+    "link": "https://meli.la/2pBe7Fs",
+    "publicado_em": "2026-12-16"
+  },
+  {
+    "nome": "Mini compressor digital USB-C Lumi",
+    "categoria": "Carro",
+    "preco": "R$ 75,99",
+    "selo": "★ 4,8",
+    "foto": "imagens/mini-compressor-capa.jpg",
+    "link": "https://meli.la/2RCh6dW",
+    "publicado_em": "2026-12-16"
+  },
+  {
+    "nome": "Kit 10 sacos a vácuo 40x60 com bomba",
+    "categoria": "Casa e organização",
+    "preco": "R$ 41,99",
+    "selo": "★ 4,9",
+    "foto": "imagens/sacos-vacuo-capa-sacos-vacuo.jpg",
+    "link": "https://meli.la/1psHhQ6",
+    "publicado_em": "2026-12-15"
+  },
+  {
+    "nome": "Kit de ferramentas 8 peças Evofix",
+    "categoria": "Casa e ferramentas",
+    "preco": "R$ 73,99",
+    "selo": "★ 4,9",
+    "foto": "imagens/kit-ferramentas-capa-kit-ferramentas-v2.jpg",
+    "link": "https://meli.la/2TaL4q4",
+    "publicado_em": "2026-12-15"
+  },
+  {
+    "nome": "Garrafa térmica 800 ml",
+    "categoria": "Casa e esporte",
+    "preco": "R$ 44,99",
+    "selo": "★ 4,9",
+    "foto": "imagens/garrafa-capa-v4.jpg",
+    "link": "https://meli.la/1CPLg6W",
+    "publicado_em": "2026-12-15"
+  }
+];
+const hoje = new Date(); hoje.setHours(23,59,59,999);
+const VISIVEIS = PRODUTOS.filter(p => new Date(p.publicado_em + "T12:00:00") <= hoje);
+let categoriaAtiva = "Todos";
+const grid = document.getElementById("productGrid");
+const catContainer = document.getElementById("categories");
+const searchInput = document.getElementById("searchInput");
+function montarCategorias(){
+  const lista = ["Todos", ...new Set(VISIVEIS.map(p => p.categoria))];
+  catContainer.innerHTML = "";
+  lista.forEach(cat => {
+    const btn = document.createElement("button");
+    btn.className = "cat-btn" + (cat === categoriaAtiva ? " active" : "");
+    btn.textContent = cat;
+    btn.onclick = () => { categoriaAtiva = cat; montarCategorias(); renderizar(); };
+    catContainer.appendChild(btn);
+  });
+}
+function renderizar(){
+  const termo = searchInput.value.trim().toLowerCase();
+  const filtrados = VISIVEIS.filter(p =>
+    (categoriaAtiva === "Todos" || p.categoria === categoriaAtiva) &&
+    (p.nome.toLowerCase().includes(termo) || p.categoria.toLowerCase().includes(termo)));
+  if(!filtrados.length){ grid.innerHTML = '<div class="empty">Nenhum produto encontrado.</div>'; return; }
+  grid.innerHTML = filtrados.map(p => `
+    <article class="card">
+      <div class="card-img-wrap"><span class="badge">${p.selo}</span><img src="${p.foto}" alt="${p.nome}" loading="lazy"></div>
+      <div class="card-body">
+        <span class="card-cat">${p.categoria}</span>
+        <h2 class="card-title">${p.nome}</h2>
+        <div class="card-price">${p.preco}</div>
+        <div class="card-date">Preço conferido em ${p.publicado_em.split("-").reverse().join("/")}</div>
+        <a class="buy-btn" href="${p.link}" target="_blank" rel="noopener noreferrer nofollow sponsored">Ver oferta</a>
+      </div>
+    </article>`).join("");
+}
+searchInput.addEventListener("input", renderizar);
+montarCategorias(); renderizar();
+</script>
 </body>
 </html>
