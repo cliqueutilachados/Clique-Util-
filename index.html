@@ -9,8 +9,8 @@
 :root{--bg:#f5f7fa;--card:#fff;--text:#1f2937;--muted:#6b7280;--primary:#081f3a;--accent:#ffc400;--border:#e5e7eb}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);padding-bottom:48px}
-header{background:var(--primary);padding:20px 16px 16px;text-align:center;position:sticky;top:0;z-index:10}
-.site-logo{max-height:72px;max-width:240px;display:block;margin:0 auto 8px;border-radius:10px}
+header{background:#071f39;padding:14px 16px 16px;text-align:center;position:sticky;top:0;z-index:10}
+.site-logo{width:min(520px,92vw);height:auto;display:block;margin:0 auto 12px}
 header p{color:#dbe7f5;font-size:.92rem;margin-bottom:14px}
 .controls{max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
 #searchInput{width:100%;padding:11px 14px;border:1px solid var(--border);border-radius:10px;font-size:.95rem;outline:none}
@@ -37,8 +37,7 @@ footer{text-align:center;font-size:.79rem;color:var(--muted);margin-top:32px;pad
 </head>
 <body>
 <header>
-<img src="Logo do Clique Útil em JPG.jpg" alt="Clique Útil" class="site-logo">
-<p>Produtos úteis, ofertas e custo-benefício — sem enrolação.</p>
+<img src="logo-clique-util.jpg" alt="Clique Útil — Produtos úteis sem enrolação" class="site-logo">
 <div class="controls">
 <input type="search" id="searchInput" placeholder="Buscar produto...">
 <div class="categories" id="categories"></div>
